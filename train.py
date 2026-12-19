@@ -29,5 +29,27 @@ data.max_power=pd.to_numeric(data.max_power,errors='coerce')
 data['engine']=data.engine.str.replace(r' ','',regex=True)
 data['engine']=data.engine.str.replace(r'CC','',regex=True)
 data.engine=pd.to_numeric(data.engine,errors='coerce')
-print(data.head())
-print(data.info())
+
+#cleaning mileage
+data['mileage']=data.mileage.str.replace(r' ','',regex=True)
+data.mileage=data.mileage.str.replace(r'kmpl','',regex=True)
+
+#geting car company and name
+data['car_company']=data.name.str.split().str[0]
+data.name=data.name.str.split().str[1]
+
+#dropping torque
+data=data.drop('torque',axis=1)
+
+#getting null value columns
+cols=[col for col in data.columns if data[col].isnull().any()]
+print(cols)
+
+#simple imputer for numerical nulls
+imputer=SimpleImputer(strategy='median')
+
+#getting string columns
+cols_str=[col for col in data.columns if data[col].dtype=='object']
+
+
+
